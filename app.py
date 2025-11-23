@@ -42,17 +42,17 @@ col_a1, col_a2 = st.sidebar.columns([2, 1])
 with col_a1:
     show_a = st.checkbox("Show a", value=True)
 with col_a2:
-    show_a_value = st.checkbox("", value=False, key="show_a_value")
+    show_a_value = st.checkbox("", value=True, key="show_a_value")
 
 col_b1, col_b2 = st.sidebar.columns([2, 1])
 with col_b1:
     show_b = st.checkbox("Show b", value=True)
 with col_b2:
-    show_b_value = st.checkbox("", value=False, key="show_b_value")
+    show_b_value = st.checkbox("", value=True, key="show_b_value")
 
 col_add1, col_add2 = st.sidebar.columns([2, 1])
 with col_add1:
-    show_add = st.checkbox("Show a+b", value=False)
+    show_add = st.checkbox("Show a+b", value=True)
 with col_add2:
     show_add_value = st.checkbox("", value=False, key="show_add_value")
 
@@ -132,9 +132,9 @@ ax.plot([line_start, line_end], [0, 0], 'k-', linewidth=2)
 # Draw tick marks
 for tick in tick_positions:
     ax.plot([tick, tick], [-0.1, 0.1], 'k-', linewidth=1)
-    # Label the tick
-    tick_frac = Fraction(tick).limit_denominator(1000)
-    ax.text(tick, -0.6, str(tick_frac), ha='center', va='top', fontsize=10)
+    # Label the tick only at whole integers
+    if abs(tick - round(tick)) < 1e-9:  # Check if it's a whole number
+        ax.text(tick, -0.6, str(int(round(tick))), ha='center', va='top', fontsize=10)
 
 # Draw horizontal bars
 bar_height = 0.3

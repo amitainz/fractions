@@ -16,7 +16,7 @@ col1, col2 = st.sidebar.columns(2)
 with col1:
     interval_num = st.number_input("Numerator", value=1, min_value=1, step=1, key="interval_num")
 with col2:
-    interval_den = st.number_input("Denominator", value=1, min_value=1, step=1, key="interval_den")
+    interval_den = st.number_input("Denominator", value=4, min_value=1, step=1, key="interval_den")
 
 # First fraction
 st.sidebar.subheader("First Fraction")
